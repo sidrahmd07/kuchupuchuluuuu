@@ -1,0 +1,98 @@
+/* ---------- Theme ---------- */
+:root{--blush:#ffdce7;--cream:#fff8f1;--rose:#c63f6b;--plum:#55304a;--lilac:#ecdfff;--leaf:#6f9a7c;
+--hand:'Caveat',cursive;--body:'Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:500 1.05rem/1.75 var(--body);color:var(--plum);text-align:center;min-height:100vh;overflow-x:hidden;
+background:radial-gradient(circle at 15% 10%,var(--lilac),transparent 40%),linear-gradient(170deg,var(--blush),var(--cream) 55%,var(--blush)) fixed}
+h1,h2{font-family:var(--hand);color:var(--rose);line-height:1.1}
+h1{font-size:clamp(2.7rem,11vw,5rem)}
+h2{font-size:2.6rem;margin-bottom:1.5rem}
+
+/* ---------- Layout ---------- */
+.screen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 1.2rem 2rem;position:relative;z-index:1}
+.block{position:relative;z-index:1;max-width:760px;margin:auto;padding:4rem 1.2rem}
+#intro{transition:opacity .8s,transform .8s}
+#intro.leaving{opacity:0;transform:scale(1.12)}
+#world{animation:fadeIn 1.2s both}
+
+/* ---------- Buttons ---------- */
+button{font:700 1rem var(--body);cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.btn{background:var(--rose);color:#fff;border:0;border-radius:99px;padding:1rem 1.8rem;box-shadow:0 6px 0 #92294b;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn:active{transform:translateY(4px)}
+.music{position:fixed;top:12px;right:12px;z-index:9;background:#fff;border:2px dashed var(--rose);border-radius:99px;padding:.4rem .9rem;font-size:.85rem}
+
+/* ---------- Envelope ---------- */
+.envelope{position:relative;width:240px;height:150px;margin:5rem 0 2.5rem;background:#e98aaa;border-radius:8px;perspective:700px;animation:bob 3s ease-in-out infinite}
+.paper{position:absolute;inset:12px 18px;background:#fff;border-radius:6px;font:700 2rem var(--hand);padding-top:.5rem;z-index:1;transition:transform .8s .5s}
+.pocket{position:absolute;inset:0;z-index:2;background:#f7abc3;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;inset:0 0 auto;height:90px;z-index:3;background:#f291b0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.seal{position:absolute;top:65px;left:calc(50% - 18px);width:36px;z-index:4;font-size:1.8rem;transition:opacity .3s}
+.opened .flap{transform:rotateX(180deg);z-index:0}
+.opened .paper{transform:translateY(-75px)}
+.opened .seal{opacity:0}
+
+/* ---------- Lined-paper letter ---------- */
+.letter{position:relative;width:min(100%,620px);margin:2rem auto 0;padding:2.4rem 1.5rem;text-align:left;border-radius:6px 24px 6px 24px;box-shadow:0 14px 35px #c63f6b30;
+background:repeating-linear-gradient(#fffdf9 0 31px,#f6dbe3 31px 32px)}
+.letter::before{content:"";position:absolute;top:-14px;left:calc(50% - 55px);width:110px;height:30px;background:#cdb8f0aa;transform:rotate(-3deg)}
+.letter p{line-height:32px;margin-bottom:32px}
+.letter p:last-child{margin:0}
+#typed{white-space:pre-wrap;cursor:pointer;min-height:8rem}
+.hint{font-size:.85rem;margin-top:1rem}
+.sign{font:700 1.6rem var(--hand);text-align:right;color:var(--rose)}
+
+/* ---------- Note cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;align-items:start}
+.card{background:#fff;border-radius:20px 20px 4px 20px;transform:rotate(-1.2deg);transition:transform .3s;box-shadow:5px 6px 0 #f4b5ca}
+.card:nth-child(even){transform:rotate(1.2deg);background:#f6f0ff}
+.card:hover{transform:rotate(0) translateY(-5px)}
+.card button{width:100%;background:none;border:0;padding:1.6rem 1rem;font:700 1.7rem/1.2 var(--hand)}
+.card div{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.45s}
+.card p{overflow:hidden;padding:0 1.2rem}
+.card.show div{grid-template-rows:1fr;visibility:visible}
+.card.show p{padding-bottom:1.3rem}
+
+/* ---------- Space message and gift ---------- */
+.space p{font:600 clamp(1.8rem,6vw,2.5rem)/1.3 var(--hand);margin-top:1.4rem;opacity:0;transform:translateY(20px);transition:1s}
+.space.seen p{opacity:1;transform:none}
+.space p:nth-of-type(2){transition-delay:.9s}
+.space p:nth-of-type(3){transition-delay:1.8s}
+.flower{font-size:4rem;animation:spin 14s linear infinite;display:inline-block}
+.gift{font-size:6rem;animation:bob 2.5s ease-in-out infinite}
+#final{animation:rise 1s both}
+
+/* ---------- Floating things ---------- */
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.float,.petal{position:absolute;pointer-events:none}
+.float{bottom:-50px;opacity:.65;animation:up linear infinite}
+.petal{position:fixed;top:-40px;z-index:8;animation:fall linear forwards}
+@keyframes up{50%{translate:35px -55vh;rotate:20deg}to{translate:-15px -115vh;rotate:-15deg}}
+@keyframes fall{to{translate:60px 110vh;rotate:540deg}}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.float,.petal{display:none}}
+
+/* ---------- Gifts, jar and bouquet ---------- */
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:420px;margin:1.2rem auto}
+.box{aspect-ratio:1;font-size:3rem;background:#fff;border:3px dashed #f4a6c0;border-radius:24px;transition:transform .3s}
+.box:hover{transform:rotate(-6deg) scale(1.08)}
+.box.unwrapped{background:var(--lilac);border-style:solid;animation:pop .6s}
+.note{font:700 1.7rem/1.3 var(--hand);min-height:4.5rem;margin-top:1rem}
+.jar{width:170px;height:200px;font-size:2rem;line-height:2;background:#ffffffaa;border:5px solid #fff;border-top:22px solid var(--rose);border-radius:30px 30px 55px 55px;box-shadow:0 12px 30px #c63f6b40}
+.jar:active{rotate:8deg}
+.bouquet{font-size:2.6rem;margin-bottom:1.5rem;min-height:4.5rem}
+@keyframes pop{50%{scale:1.25;rotate:10deg}}
+
+/* ---------- Photos inside gifts ---------- */
+.box{position:relative;padding:0;min-width:0}
+.box img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:18px}
+.box span{position:absolute;right:-8px;bottom:-8px;font-size:1.6rem}
+
+/* ---------- Luv meter ---------- */
+.luvbar{display:block;width:min(100%,320px);height:22px;margin:0 auto 1.8rem;accent-color:var(--rose)}

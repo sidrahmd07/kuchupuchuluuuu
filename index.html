@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Apology for My Kuchupuchu 🌷</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<button id="music" class="music" aria-pressed="false">♫ Play music</button>
+
+<!-- Opening screen -->
+<section id="intro" class="screen">
+  <h1>Heyyy, My Kuchupuchuuu! 🥺</h1>
+  <p>Someone has a little something to tell you...</p>
+  <div class="envelope" aria-hidden="true"><div class="paper">for you 🌷</div><div class="pocket"></div><div class="flap"></div><span class="seal">💗</span></div>
+  <button id="open" class="btn">Open My Little World 💌</button>
+</section>
+
+<!-- Main world -->
+<main id="world" hidden>
+  <section class="screen">
+    <article class="letter">
+      <p id="typed" aria-label="Apology letter"></p>
+    </article>
+    <p class="hint">Tap the letter to show it all at once</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>Little notes from my heart</h2>
+    <div class="cards">
+      <div class="card"><button aria-expanded="false">Things I Should Have Understood 🥺</button><div><p>I shld stop overthinking and astart accepting thatt i luv....heheeeeUUUUUUU.</p></div></div>
+      <div class="card"><button aria-expanded="false">Things I Never Want You to Feel ❤️</button><div><p>I never want you to feel uncomfortable, pressured, or responsible for managing my feelings. Your comfort comes first.</p></div></div>
+      <div class="card"><button aria-expanded="false">Things I Want to Improve 🌷</button><div><p>Thinking before I act, respecting boundaries, listening properly, and showing care in ways that feel easy for you.</p></div></div>
+      <div class="card"><button aria-expanded="false">Things I'll Always Be Grateful For ✨</button><div><p>Your patience, your kind words, and the way you made ordinary college days feel a little brighter.</p></div></div>
+    </div>
+  </section>
+
+ 
+  <section class="block reveal">
+    <h2>My jar of thank-yous 🫙</h2>
+    <button id="jar" class="jar" aria-label="Pull a thank-you note from the jar">💗🌸✨<br>🤍💌🦋</button>
+    <p id="thanks" class="note" aria-live="polite">Tap the jar to pull out a note</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>A bouquet, one flower at a time 💐</h2>
+    <p id="bouquet" class="bouquet" aria-live="polite">🎀</p>
+    <button id="bloom" class="btn">Add a flower 🌼</button>
+  </section>
+
+  <section class="block reveal space">
+    <div class="flower" aria-hidden="true">🌸</div>
+    <p>Being special doesn't mean being together every moment.</p>
+    <p>Sometimes, I feelll possesiveeee so muchhhhhhhh.</p>
+    <p>I don't need your attention every second. Your happiness, comfort and peace matter too.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>Luv meter 💞</h2>
+    <p id="luv" class="note" aria-live="polite">0% luv</p>
+    <progress id="luvbar" class="luvbar" max="100" value="0" aria-label="Luv meter"></progress>
+    <button id="luvbtn" class="btn">Tap to add luv 💗</button>
+  </section>
+
+  <section class="block reveal">
+    <div class="gift" aria-hidden="true"><span>🎁</span></div>
+    <button id="last" class="btn" aria-expanded="false">One Last Thing... 💗</button>
+    <article id="final" class="letter" hidden>
+      <p>Thank you for being my Kuchupuchu.</p>
+      <p>Thank you for your care, patience, kindness and those little moments that make my college days special.</p>
+      <p>I may not always express it perfectly, but I genuinely appreciate you.</p>
+      <p>I'll try to become a better version of myself — not just through words, but through my actions.</p>
+      <p>No expectations, no pressure, just a little apology and lots of respect.</p>
+      <p>Stay happy, Kuchupuchu. Always keep smiling. 🌸</p>
+      <p class="sign">With lots of love in a +ve way, care and a little bit of Kuchupuchu madness...<br>Your Tubelight❤️</p>
+    </article>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
